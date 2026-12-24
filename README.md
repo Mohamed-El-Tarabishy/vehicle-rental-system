@@ -1,3 +1,5 @@
+<p><img src="docs/cover.svg" width="100%" alt="A car, a bike and a truck, each with its own price rule"></p>
+
 # Vehicle Rental System
 
 A desktop app for a small rental office, written in Java with Swing. It manages cars, bikes, trucks and customers, prices each rental, and keeps its data between runs.
@@ -32,6 +34,40 @@ java -cp bin Main
 The app creates `save.data` in the folder you run it from. Delete that file to start again with the sample data.
 
 ## How it is built
+
+```mermaid
+classDiagram
+    direction LR
+    class Rentable {
+        <<interface>>
+        +calculateCost(days) double
+        +isAvailable() boolean
+    }
+    class Vehicle {
+        <<abstract>>
+        -model
+        -pricePerDay
+        +getType()* String
+    }
+    class Rental {
+        -active
+        +close()
+    }
+    class RentalAgency {
+        +rent(customer, vehicle, days)
+        +getTotalIncome() double
+    }
+    Rentable <|.. Vehicle
+    Vehicle <|-- Car
+    Vehicle <|-- Bike
+    Vehicle <|-- Truck
+    RentalAgency o-- Vehicle
+    RentalAgency o-- Customer
+    RentalAgency o-- Rental
+    Rental o-- Vehicle
+    Rental o-- Customer
+    Rental *-- Invoice
+```
 
 | Part | Classes | Idea |
 | --- | --- | --- |
