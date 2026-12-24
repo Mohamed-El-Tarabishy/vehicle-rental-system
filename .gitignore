@@ -1,0 +1,4 @@
+bin/
+*.class
+save.data
+.vscode/
