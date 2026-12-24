@@ -37,7 +37,7 @@ The app creates `save.data` in the folder you run it from. Delete that file to s
 
 ```mermaid
 classDiagram
-    direction LR
+    direction TB
     class Rentable {
         <<interface>>
         +calculateCost(days) double
