@@ -4,7 +4,7 @@
 
 A desktop app for a small rental office, written in Java with Swing. It manages cars, bikes, trucks and customers, prices each rental, and keeps its data between runs.
 
-![The main window with vehicles, customers and rentals](docs/screenshot.png)
+<p><img src="docs/demo.gif" width="100%" alt="Demo: renting a car for 3 days, a bike for 7 days with 10% off, an error when a rented car is picked again, and a return"></p>
 
 ## What it does
 
@@ -24,7 +24,13 @@ A desktop app for a small rental office, written in Java with Swing. It manages 
 
 ## Run it
 
-You need JDK 8 or newer.
+**Download it:** get `vehicle-rental-system-1.0.jar` from the [latest release](https://github.com/Mohamed-El-Tarabishy/vehicle-rental-system/releases/latest). You need Java 8 or newer.
+
+```
+java -jar vehicle-rental-system-1.0.jar
+```
+
+**Or build it from the source.** You need JDK 8 or newer.
 
 ```
 javac -d bin src/*.java
